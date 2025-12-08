@@ -257,8 +257,22 @@
     grid-row: 5 / 6;
   }
 
+  #compass {
+    position: relative;
+  }
+
   #compass-base {
+    position: relative;
     background-image: url("../assets/icons/utility/compass_base.png");
+    background-position: center;
+    background-size: cover;
+    width: 140px;
+    height: 140px;
+  }
+
+  #compass-needle {
+    position: absolute;
+    background-image: url("../assets/icons/utility/arrow.png");
     background-position: center;
     background-size: cover;
     width: 140px;

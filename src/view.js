@@ -164,10 +164,13 @@ export const renderWindData = (data) => {
   const windSpeedText = document.getElementById("wind-speed-text");
   const windGustText = document.getElementById("wind-gust-text");
   const windDirText = document.getElementById("wind-dir-text");
+  const compassNeedle = document.getElementById("compass-needle");
 
   windSpeedText.innerText = `${Math.round(data.windSpeed)} km/h`;
   windGustText.innerText = `${Math.round(data.windGust)} km/h`;
   windDirText.innerHTML = `${data.windDir}°`;
+
+  compassNeedle.style.transform = `rotate(${data.windDir}deg)`;
 };
 
 export const renderDaysData = (data) => {
@@ -177,7 +180,6 @@ export const renderDaysData = (data) => {
   const days = data[0];
   const allMinTemp = data[1];
   const allMaxTemp = data[2];
-  console.log(`min temp is ${data[1]} and max temp is ${data[2]}`);
   days.forEach((day, index) => {
     const component = createDayComponent(day, index, allMinTemp, allMaxTemp);
     section.appendChild(component);
@@ -221,14 +223,6 @@ const createDayComponent = (data, index, allMinTemp, allMaxTemp) => {
     allMaxTemp,
     data.minTemp,
     data.maxTemp
-  );
-
-  console.log(
-    `day: ${index}, bar width: ${Math.round(
-      barWidth
-    )}, left translate: ${Math.round(leftTranslate)}, day's min: ${
-      data.minTemp
-    } day's max: ${data.maxTemp}`
   );
 
   bar.style.width = `${barWidth}%`;
