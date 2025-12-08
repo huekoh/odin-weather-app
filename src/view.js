@@ -177,6 +177,7 @@ export const renderDaysData = (data) => {
   const days = data[0];
   const allMinTemp = data[1];
   const allMaxTemp = data[2];
+  console.log(`min temp is ${data[1]} and max temp is ${data[2]}`);
   days.forEach((day, index) => {
     const component = createDayComponent(day, index, allMinTemp, allMaxTemp);
     section.appendChild(component);
@@ -222,8 +223,16 @@ const createDayComponent = (data, index, allMinTemp, allMaxTemp) => {
     data.maxTemp
   );
 
+  console.log(
+    `day: ${index}, bar width: ${Math.round(
+      barWidth
+    )}, left translate: ${Math.round(leftTranslate)}, day's min: ${
+      data.minTemp
+    } day's max: ${data.maxTemp}`
+  );
+
   bar.style.width = `${barWidth}%`;
-  bar.style.transform = `translateX(${leftTranslate}%)`;
+  bar.style.left = `${leftTranslate}%`;
   bar.style.backgroundImage = `linear-gradient(to right, ${minColor}, ${maxColor})`;
 
   tempBar.appendChild(bar);

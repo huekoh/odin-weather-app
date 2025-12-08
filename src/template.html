@@ -103,19 +103,22 @@
       </section>
       <section id="curr-wind-data" class="weather-card flex-col">
         <p class="cream-95 weight-med text-base line-height-2">WIND</p>
-        <div class="flex-col flex-auto space-btw margin-tb-1 width-60pc">
-          <div class="wind-text-wrapper">
-            <p class="cream text-med">Winds</p>
-            <p id="wind-speed-text" class="cream-95 text-med"></p>
+        <div class="flex gap-2">
+          <div class="flex-col flex-auto space-btw margin-tb-1 width-60pc">
+            <div class="wind-text-wrapper border-bot-outline padding-bot-0p2">
+              <p class="cream text-med">Winds</p>
+              <p id="wind-speed-text" class="cream-95 text-med"></p>
+            </div>
+            <div class="wind-text-wrapper border-bot-outline padding-bot-0p2">
+              <p class="cream text-med">Gusts</p>
+              <p id="wind-gust-text" class="cream-95 text-med"></p>
+            </div>
+            <div class="wind-text-wrapper">
+              <p class="cream text-med">Direction</p>
+              <p id="wind-dir-text" class="cream-95 text-med"></p>
+            </div>
           </div>
-          <div class="wind-text-wrapper">
-            <p class="cream text-med">Gusts</p>
-            <p id="wind-gust-text" class="cream-95 text-med"></p>
-          </div>
-          <div class="wind-text-wrapper">
-            <p class="cream text-med">Direction</p>
-            <p id="wind-dir-text" class="cream-95 text-med"></p>
-          </div>
+          <div id="compass-base"></div>
         </div>
       </section>
 

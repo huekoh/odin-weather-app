@@ -256,6 +256,14 @@
     grid-column: 4 / 5;
     grid-row: 5 / 6;
   }
+
+  #compass-base {
+    background-image: url("../assets/icons/utility/compass_base.png");
+    background-position: center;
+    background-size: cover;
+    width: 140px;
+    height: 140px;
+  }
 }
 
 @layer components {
@@ -509,8 +517,12 @@
     padding: 2rem;
   }
 
+  .padding-bot-0p2 {
+    padding-bottom: 0.2rem;
+  }
+
   .border-bot-outline {
-    border-bottom: 0.7px solid #fff9e8;
+    border-bottom: 0.8px solid #fff9e895;
   }
 
   /* pseudoclass styling */
