@@ -103,6 +103,10 @@ export const getWindData = () => {
   return data;
 };
 
+export const getPressureData = () => {
+  return Math.round(state.data.currentConditions.pressure);
+};
+
 export const getDaysData = () => {
   const data = [];
   let minTemp = Infinity;

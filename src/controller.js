@@ -6,8 +6,8 @@ import { getLocationDateTime, formatFullDateTime } from "./utility";
 const init = () => {
   console.log("Hello to world from controller script");
 
-  const backgroundVideo = document.getElementById("background-vid");
-  backgroundVideo.playbackRate = 0.8;
+  /*const backgroundVideo = document.getElementById("background-vid");
+  backgroundVideo.playbackRate = 0.8;*/
 
   view.addHandlerGetLocationInput(getLocationInputHandler);
 
@@ -54,6 +54,7 @@ const updatePageDataHandler = () => {
   const currPrecip = weather.getPrecipData();
   const currUv = weather.getUvData();
   const currWind = weather.getWindData();
+  const currPressure = weather.getPressureData();
 
   const hourlyData = weather.getNextTwentyFourHourlyData();
   const daysData = weather.getDaysData();
@@ -70,6 +71,7 @@ const updatePageDataHandler = () => {
   view.renderPrecipData(currPrecip);
   view.renderUvData(currUv);
   view.renderWindData(currWind);
+  view.renderPressureData(currPressure);
 };
 
 init();

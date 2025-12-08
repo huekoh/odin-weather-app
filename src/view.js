@@ -168,9 +168,17 @@ export const renderWindData = (data) => {
 
   windSpeedText.innerText = `${Math.round(data.windSpeed)} km/h`;
   windGustText.innerText = `${Math.round(data.windGust)} km/h`;
-  windDirText.innerHTML = `${data.windDir}°`;
+  windDirText.innerHTML = `${Math.round(data.windDir)}°`;
 
   compassNeedle.style.transform = `rotate(${data.windDir}deg)`;
+};
+
+export const renderPressureData = (data) => {
+  const pressureText = document.getElementById("pressure-text");
+  const pressureDescText = document.getElementById("pressure-desc-text");
+  pressureText.innerText = `${data}`;
+  pressureDescText.innerText =
+    data > 1020 ? "High" : data < 1000 ? "Low" : "Average";
 };
 
 export const renderDaysData = (data) => {
