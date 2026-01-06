@@ -284,6 +284,53 @@
 }
 
 @layer components {
+  /* styling for toggle button */
+  .switch {
+    position: relative;
+    display: inline-block;
+
+    width: 60px;
+    height: 30px;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgb(0, 75, 129);
+    -webkit-transition: 0.4s;
+    transition: 0.4s;
+    border-radius: 0.8rem;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    -webkit-transition: 0.4s;
+    transition: 0.4s;
+    border-radius: 0.8rem;
+  }
+
+  input:checked + .slider:before {
+    -webkit-transform: translateX(28px);
+    -ms-transform: translateX(28px);
+    transform: translateX(28px);
+  }
+
   .weather-card {
     backdrop-filter: blur(25px);
     background-color: rgba(240, 240, 240, 0.15);
@@ -512,6 +559,10 @@
 
   .margin-bot-auto {
     margin-bottom: auto;
+  }
+
+  .margin-top-0p4 {
+    margin-top: 0.4rem;
   }
 
   .margin-left-3 {
